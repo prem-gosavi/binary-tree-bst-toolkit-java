@@ -1,4 +1,6 @@
-import java.util.*;
+import java.util.Queue;
+import java.util.LinkedList;
+
 public class BinaryTree {
     //variable
     Node root;   
@@ -70,4 +72,129 @@ public class BinaryTree {
 
         return left + right + root.data;
     }
+
+    public int height(Node root){
+        if(root == null){
+            return 0;
+        }
+
+        int leftheight = height(root.left);
+        int rightheight = height(root.right);
+
+        return Math.max(leftheight, rightheight) + 1;
+    }
+
+    public int countLeafNoded(Node root){
+        if(root == null){
+            return 0;
+        }
+        if(root.left == null & root.right == null){
+            return 1;
+        }
+
+        int left = countLeafNoded(root.left);
+        int right = countLeafNoded(root.right);
+
+        return left + right;
+
+    }
+
+    public int countInternalNodes(Node root){
+        if(root == null){
+            return 0;
+        }
+
+        if(root.left == null & root.right == null){
+            return 0;
+        }
+
+        int left = countInternalNodes(root.left);
+        int right = countInternalNodes(root.right);
+
+        return left + right + 1;
+    }
+
+    public int maxValue(Node root){
+        if(root == null){
+            return Integer.MIN_VALUE;
+        }
+
+        int leftMax = maxValue(root.left);
+        int rightMax = maxValue(root.right);
+
+        return Math.max(root.data, Math.max(leftMax, rightMax));
+    }
+
+    public int minValue(Node root){
+        if(root == null){
+            return Integer.MAX_VALUE;
+        }
+
+        int leftMin = minValue(root.left);
+        int rightMIn = minValue(root.right);
+
+        return Math.min(root.data, Math.min(leftMin, rightMIn));
+    }
+
+    public boolean search(Node root, int key){
+     if(root == null){
+        return false;
+     }
+     if(root.data == key){
+        return true;
+     }
+
+     if(search(root.left, key)){
+        return true;
+     }
+     return search(root.right, key);
+    }
+
+    public void levelOrder(Node root){
+        if(root == null){
+            return;
+        }
+
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
+        while (!q.isEmpty()) {
+            Node currNode = q.remove();
+            System.out.print(currNode.data + " ");
+            if(currNode.left != null){
+                q.add(currNode.left);
+            }
+
+            if(currNode.right != null){
+                q.add(currNode.right);
+            }
+        }
+    }
+
+    static class TreeInfo{
+        int height;
+        int diameter;
+
+        TreeInfo(int height, int diameter){
+            this.height = height;
+            this.diameter = diameter;
+        }
+    }
+
+    public TreeInfo diameter(Node root){
+        if(root == null){
+            return new TreeInfo(0, 0);
+        }
+
+        TreeInfo left = diameter(root.left);
+        TreeInfo right = diameter(root.right);
+
+        int myHeight = Math.max(left.height, right.height) + 1;  
+        
+        int selfdiameter = left.height + right.height + 1;
+
+        int myDiameter = Math.max(selfdiameter, Math.max(left.diameter, right.diameter));
+
+        return new TreeInfo(myHeight, myDiameter);
+    }
+
 }
