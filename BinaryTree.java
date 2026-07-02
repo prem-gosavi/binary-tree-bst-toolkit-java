@@ -197,4 +197,95 @@ public class BinaryTree {
         return new TreeInfo(myHeight, myDiameter);
     }
 
+    public Node insert (Node root, int data){
+        if(root == null){
+            root = new Node(data);
+        }
+
+        if(data < root.data){
+            root.left = insert(root.left, data);
+        }
+        else if(data > root.data){
+            root.right = insert(root.right, data);
+        }
+
+        return root;
+    }
+
+    public boolean searchBST(Node root, int Key){
+        if(root == null){
+            return false;
+        }
+
+        if(root.data == Key){
+            return true;
+        }
+        if(root.data > Key){
+            return search(root.left, Key);
+        }
+
+        return search(root.right, Key);
+    }
+
+    public Node findMin(Node root){
+        if(root == null){
+            return null;
+        }
+
+        if(root.left == null){
+            return root;
+        }
+
+        return findMin(root.left);
+    }
+
+    public Node findMax(Node root){
+        if(root == null){
+            return null;
+        }
+
+        if(root.right == null){
+            return root;
+        }
+
+        return findMax(root.right);
+    }
+
+    public Node delete(Node root,int val){
+        if(root == null){
+            return null;
+        }
+        if(val < root.data){
+            root.left = delete(root.left, val);
+        }else if(val > root.data){
+            root.right = delete(root.right, val);
+        }
+        else{
+            //case 1 - No Child
+            if(root.left == null && root.right == null){
+                return null;
+            }
+
+            //case 2 - One Child
+            if(root.left == null){
+                return root.right;
+            }
+            if(root.right == null){
+                return root.left;
+            }
+
+            //case 3 - Two Children
+            Node successor = inorderSuccessor(root.right);
+            root.data = successor.data;
+            root.right = delete(root.right, successor.data);
+        }
+        return root;
+    }
+
+    public Node inorderSuccessor(Node root){
+        while (root.left != null) {
+            root = root.left;
+        }
+        return root;
+    }
 }
