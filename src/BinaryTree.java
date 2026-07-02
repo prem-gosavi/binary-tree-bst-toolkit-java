@@ -1,3 +1,19 @@
+/*
+ * Binary Tree & BST Toolkit
+ * Binary Tree and BST Operations
+ *
+ * Features:
+ * - Traversals
+ * - Insert
+ * - Delete
+ * - Search
+ * - Height
+ * - Count Nodes
+ * - Sum Nodes
+ * - Minimum
+ * - Maximum
+ */
+package src;
 import java.util.Queue;
 import java.util.LinkedList;
 
@@ -21,6 +37,7 @@ public class BinaryTree {
 
     }
 
+    // Perform preorder Traversal
     public void preorder(Node root){
         if(root == null){
             return;
@@ -31,6 +48,7 @@ public class BinaryTree {
         preorder(root.right);
     }
 
+    // Perform Inorder Traversal
     public void inorder(Node root){
         if(root == null){
             return;
@@ -41,6 +59,7 @@ public class BinaryTree {
         inorder(root.right);
     }
 
+    // Perform postorder Traversal
     public void postorder(Node root){
         if(root == null){
             return;
@@ -51,6 +70,7 @@ public class BinaryTree {
         System.out.print(root.data + " ");
     }
 
+    //count node
     public int countNode(Node root){
         if(root == null){
             return 0;
@@ -62,6 +82,7 @@ public class BinaryTree {
         return left + right + 1;
     }
 
+    //sum Node
     public int sumNodes(Node root){
         if(root == null){
             return 0;
@@ -73,6 +94,7 @@ public class BinaryTree {
         return left + right + root.data;
     }
 
+    //height
     public int height(Node root){
         if(root == null){
             return 0;
@@ -84,6 +106,7 @@ public class BinaryTree {
         return Math.max(leftheight, rightheight) + 1;
     }
 
+    //count leaf Node
     public int countLeafNoded(Node root){
         if(root == null){
             return 0;
@@ -99,6 +122,7 @@ public class BinaryTree {
 
     }
 
+    //count InternalNode include leaf
     public int countInternalNodes(Node root){
         if(root == null){
             return 0;
@@ -197,6 +221,7 @@ public class BinaryTree {
         return new TreeInfo(myHeight, myDiameter);
     }
 
+    //// Insert a new node into BST
     public Node insert (Node root, int data){
         if(root == null){
             root = new Node(data);
@@ -212,6 +237,7 @@ public class BinaryTree {
         return root;
     }
 
+    //// Search value inside BST
     public boolean searchBST(Node root, int Key){
         if(root == null){
             return false;
@@ -227,6 +253,7 @@ public class BinaryTree {
         return search(root.right, Key);
     }
 
+    // Find minimum value in BST
     public Node findMin(Node root){
         if(root == null){
             return null;
@@ -239,6 +266,7 @@ public class BinaryTree {
         return findMin(root.left);
     }
 
+    // Find minimum value in BST
     public Node findMax(Node root){
         if(root == null){
             return null;
@@ -251,6 +279,7 @@ public class BinaryTree {
         return findMax(root.right);
     }
 
+    // Delete a node from BST with 3 case
     public Node delete(Node root,int val){
         if(root == null){
             return null;

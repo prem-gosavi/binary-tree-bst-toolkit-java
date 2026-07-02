@@ -1,3 +1,9 @@
+/*
+ * Binary Tree & BST Toolkit
+ * Node Class
+ * Stores data and references to left and right child.
+ */
+package src;
 public class Node {
 
     int data;
